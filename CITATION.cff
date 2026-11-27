@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this research note and its verification code. The README cites the original research."
+title: "A direct tiling proof for Open Problem 3 on restricted Arndt compositions"
+type: software
+authors:
+  - family-names: Sun
+    given-names: Yingbo
+    website: "https://github.com/orcarider7"
+repository-code: "https://github.com/orcarider7/arndt-compositions-tiling-proof"
+url: "https://github.com/orcarider7/arndt-compositions-tiling-proof"
