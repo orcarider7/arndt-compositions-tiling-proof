@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 from urllib.request import urlopen
 
+from verify_bijections import check_additional_bijections
+
 
 SOURCE = "https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.tex"
 SOURCE_HASH = "6d832694810b80b5181b794d1485f87390202906fdec3f9b05c0e79807505805"
@@ -132,3 +134,4 @@ if __name__ == "__main__":
     elif args.fetch_table:
         with urlopen(SOURCE, timeout=30) as response:
             check_printed_table(response.read())
+    check_additional_bijections()

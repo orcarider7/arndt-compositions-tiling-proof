@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Cite this research note and its verification code. The README cites the original research."
-title: "A direct tiling proof for Open Problem 3 on restricted Arndt compositions"
+title: "Reversible encodings for restricted Arndt compositions"
 type: software
 authors:
   - family-names: Sun

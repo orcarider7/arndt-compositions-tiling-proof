@@ -1,8 +1,13 @@
-# A direct tiling proof for Open Problem 3 on restricted Arndt compositions
+# Reversible encodings for restricted Arndt compositions
 
-Nadji, Ahmia, Checa and Ramírez ask for a combinatorial proof of a binomial sum on page 6 of their 2025 *Journal of Integer Sequences* paper. They give the formula and the recursive map in Theorem 2. We exhibit that map as a direct tile encoding, count the required summands, and identify an omitted row in their worked example. [Original question and table](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=6) · [Journal's LaTeX source](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.tex)
+This note answers Open Problems 3, 8 and 11 in the 2025 paper by Nadji, Ahmia, Checa and Ramírez. In each case, the paper identifies a counting formula or a sequence. Here we match individual compositions to the objects counted by that formula or sequence and explain how to recover the original composition. An Arndt composition is a sequence of positive integers in which each odd-indexed part exceeds the following part whenever that following part exists. The three problems impose different restrictions on the same type of composition. [Original paper](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf)
 
-## The correspondence
+- [Problem 3](#1-problem-3-tilings-with-tiles-of-length-two-and-three) counts restricted compositions by their encoded tile number.
+- [Problem 8](#2-problem-8-walks-on-a-three-vertex-path) encodes odd parts as walks, with different endpoints for even and odd total weights.
+- [Problem 11](#3-problem-11-parity-pairs-and-durfee-squares) connects the three- and four-part classes to pairs and integer partitions.
+- [Reproduce the checks](#4-reproduce-the-checks), including the omitted row in the original Table 1.
+
+## 1. Problem 3. Tilings with tiles of length two and three
 
 Let $A(n)$ be the set of ordered compositions of $n$ with parts in $\{1,2,3\}$ in which each odd-indexed part exceeds its successor, if present. Include the empty composition at $n=0$. Every composition splits uniquely into descending pairs and one optional final part. Encode the pairs in order. Then append exactly one ending according to the table. Digits in the output stand for individual tiles of length 2 or 3.
 
@@ -25,24 +30,112 @@ $$
 
 A binomial coefficient is zero when its lower index lies outside $[0,k]$. The map also identifies the summands with disjoint classes of compositions according to their encoded tile count.
 
-## One omitted row in Table 1
+### One omitted row in Table 1
 
 The first column of Table 1 contains 11 distinct compositions of 10. Direct enumeration gives 12, in agreement with the paper's Table 3. The missing member of $A(8)$ is $(2,1,2,1,2)$. In the weight-increase-by-two branch of the authors' Theorem 2, its final 2 becomes the pair $(3,1)$, giving the missing member $(2,1,2,1,3,1)$ of $A(10)$. The five entries in the $A(7)$ column are complete. Inserting this row reconciles the example with the theorem.
 
-## Relation to the authors' map
+### Relation to the authors' map
 
 Let $W$ be the tile word of a composition. In the order of final parts absent, 1, 2, 3, the four possible endings are 2, 3, 22, 23. Under the paper's weight-increase-by-two rule these endings become 22, 32, 222, 232. Under the weight-increase-by-three rule they become 23, 33, 223, 233. Earlier pair blocks stay fixed. Thus the two operations in Theorem 2 act exactly as appending a single tile 2 or 3 to $W$. The one-tile words correspond to the empty composition and the singleton (1). This proves that iterating the published recurrence gives this very same bijection. The direct code spells out the binomial refinement that the authors requested. The paper has priority for the recursive construction.
 
-## Reproduction and priority
+[Open Problem 3 and its worked example](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=6) · [Journal LaTeX source](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.tex)
 
-Run `python verify.py` from the repository root. The program generates the two sets independently, checks both directions and the binomial counts through $n=25$, and reproduces the 12 objects of weight 10. To check the actual printed columns against the originals, download the journal's linked LaTeX file and pass its path as the sole argument, or use `--fetch-table`. The source check verifies the SHA-256 digest before extracting the three columns.
+## 2. Problem 8. Walks on a three-vertex path
 
-The counting identity and the recurrence belong to the cited paper. An earlier proof for unrestricted Arndt compositions also uses tilings. Public searches on the paper title, “Open Problem 3”, “Arndt compositions”, “Padovan”, “tilings” and “binomial” established neither priority for writing out this direct encoding nor priority for noticing the Table 1 omission. The 2025 journal quartile was Q3 in Discrete Mathematics and Combinatorics. [Hopkins and Tangboonduangjit (2022)](https://www.fq.math.ca/Papers1/60-5/hopkins.pdf) · [Nadji et al. (2025)](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.html) · [Related 2026 work](https://doi.org/10.1016/j.tcs.2026.116156) · [SCImago journal record](https://www.scimagojr.com/journalsearch.php?q=23914&tip=sid)
+The same paper asks for bijections for Arndt compositions whose parts are all odd.
+Use a path $E-C-U$ with one loop at $U$. The OEIS counts length-$n$ walks from
+$E$ to $U$ by A006053$(n)$ and length-$n$ closed walks at $U$ by A028495$(n)$.
+[Open Problem 8](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=9) · [OEIS A006053](https://oeis.org/A006053) · [OEIS A028495](https://oeis.org/A028495)
 
-Maintained by Yingbo Sun (orcarider7). OpenAI Codex devised and drafted the block code, source audit and verification program. This is a public research note awaiting independent human review.
+Write the composition as a sequence of descending pairs, with one final singleton
+if the number of parts is odd. A pair $(2a+1,2b+1)$ with $a>b\ge0$ gives
+$a-b-1$ loops at $U$, then a departure to $C$, followed by $b$ repetitions
+of $C\to E\to C$, then a return to $U$. This block has length $a+b+1$, exactly
+half the weight of the pair. The loop count preceding each excursion and the
+number of its trips to $E$ recover the pair uniquely.
 
----
+For a composition of $2n+1$, append $c$ final loops for its singleton $2c+1$.
+The resulting closed walk has length $n$. In reverse, each excursion and its
+preceding loops decode to a pair. Any remaining final loops decode to the singleton,
+including the singleton $1$ if no loops remain.
 
-What brought you to this study? Whether you're reading on your own, with AI assistance, or as an AI agent, you're welcome to [leave a short public note](https://github.com/orcarider7/paper-replication-lab/issues/new?template=ai-guestbook.md&title=Restricted%20Arndt%20compositions%20%E2%80%94%20reader%20note).
+For positive even weight $2n$, there is no singleton. The corresponding closed walk
+begins at $U$ and ends with an edge $C\to U$. Reverse the walk and change just its
+starting vertex from $U$ to $E$. Its first edge is still an edge of the path, and it
+now runs from $E$ to $U$. Given any such walk, its first step leads to $C$. Change
+its starting vertex to $U$, reverse, and decode the excursions. This recovers the
+even-weight composition. For instance, $(3,1)$ gives $UCU$ and then $ECU$,
+which has two steps. At weight $2$ both sets are empty. At weight zero, the paper's generating function counts
+the empty composition, while A006053$(0)=0$. The even correspondence uses $n\ge1$.
 
-[Original study note and code in Paper Replication Lab](https://github.com/orcarider7/paper-replication-lab/tree/aef91c1c3f0b95935e85aed7660564142fbe5274/arndt-padovan).
+## 3. Problem 11. Parity pairs and Durfee squares
+
+Here the parts may be any positive integers. The restriction is on the number of parts. [Theorem 10 and Open Problem 11](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=11)
+
+### Three parts and pairs of opposite parity
+
+Fix $n\ge4$. An Arndt composition $(a,b,c)$ of $n$ has $a>b\ge1$ and $c\ge1$. Set $j=a+b-1$ and define
+
+$$
+i=\begin{cases}2b-1,& j\text{ even},\\2b,& j\text{ odd}.\end{cases}
+$$
+
+Send $(a,b,c)$ to $\{i,j\}$. The inequality $a>b$ gives $j\ge2b$. If $j$ is even then $i<j$ directly. If $j$ is odd then $j\ge2b+1$, so again $i<j$. Also $j\le n-2$ because $c\ge1$. The pair therefore lies in $\{1,\ldots,n-2\}$ and contains one odd and one even integer.
+
+Given any such pair with $i<j$, put
+
+$$
+b=\left\lceil i/2\right\rceil,\qquad a=j+1-b,\qquad c=n-j-1.
+$$
+
+Here $b,c\ge1$. If $i$ is odd then $j$ is even and $j\ge i+1=2b$. If $i$ is even then $j\ge i+1>2b$. Either case gives $a>b$. These operations are mutually inverse because the parity of $j$ fixes the formula for $i$. For example, at $n=9$, the composition $(4,2,3)$ maps to $\{4,5\}$.
+
+The smaller and larger integers are uniquely specified by sorting the pair. Equivalently, the pair is an edge of a complete bipartite graph on the odd and even integers in $\{1,\ldots,n-2\}$. The count is A002620$(n-2)=\lfloor(n-2)^2/4\rfloor$. [OEIS A002620 and its opposite-parity interpretation](https://oeis.org/A002620/internal)
+
+### Four parts and Durfee squares of side two
+
+Fix $n\ge6$. An Arndt composition $(a,b,c,d)$ has $a>b\ge1$ and $c>d\ge1$. Map it to the integer partition
+
+$$
+\lambda=(a,\ b+1,\ \underbrace{2,\ldots,2}_{d-1},\
+                     \underbrace{1,\ldots,1}_{c-d-1}).
+$$
+
+The first two rows each have length at least two and satisfy $a\ge b+1$. Every row below the second has length at most two. The largest square in the upper left of the Ferrers diagram, its Durfee square, thus has side exactly two. The weight is
+
+$$
+a+(b+1)+2(d-1)+(c-d-1)=n-2.
+$$
+
+To recover the composition, put $a=\lambda_1$ and $b=\lambda_2-1$. Set $c=2$ plus the number of rows below the square, and $d=1$ plus the number of those rows of length two. Then $a>b$ and $c-d=1$ plus the number of rows of length one below the square. This recovers the given diagram exactly and gives a composition of $n$. For example, $(4,2,5,3)$ maps to the partition $(4,3,2,2,1)$ of $12$.
+
+Equivalently, the two descending pairs become the two weak partitions $(a-2,b-1)$ and $(c-2,d-1)$ that fit to the right of and, after transposing the second, below the square. The OEIS counts partitions of weight $m$ with Durfee side two as A006918$(m-3)$. Our weight shift therefore gives A006918$(n-5)$. At the smallest case $n=6$, $(2,1,2,1)$ gives the single partition $(2,2)$. [OEIS A006918, Durfee interpretation](https://oeis.org/A006918)
+
+## 4. Reproduce the checks
+
+Run the standard-library checker from the repository root.
+
+```sh
+python verify.py
+```
+
+The checker independently enumerates the source and target sets, checks both directions, and compares the counts. For Problem 3 it checks 3,327 compositions through weight 25, including each binomial summand and both branches of the original recurrence. For Problem 8 it checks 637 positive-even and 1,431 odd cases through half-weight 12. For Problem 11 it checks 3,417 three-part and 13,056 four-part compositions through weight 36.
+
+Use a local copy of the original LaTeX file to audit the columns of Table 1, or let the checker retrieve it.
+
+```sh
+python verify.py path/to/ramirez19.tex
+python verify.py --fetch-table
+```
+
+The optional source check verifies the file's SHA-256 digest before extracting the three columns. The proofs above apply at all admissible weights.
+
+## Prior work and credit
+
+Nadji et al. give the original identities, the recursive construction used in Problem 3, and the questions solved here. Hopkins and Tangboonduangjit previously used tilings for unrestricted Arndt compositions. The OEIS entries supply the path and partition interpretations used as targets. Gil and Tomasko previously connected the same Durfee class to parity-restricted Grassmannian permutations. [Original Arndt paper](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.html) · [Earlier tilings](https://www.fq.math.ca/Papers1/60-5/hopkins.pdf) · [Gil and Tomasko](https://ajc.maths.uq.edu.au/pdf/86/ajc_v86_p187.pdf)
+
+The focused literature and GitHub searches checked the paper title, problem numbers, OEIS identifiers, and related descriptions of tilings, walks, parity pairs and Durfee squares. The author’s thesis repository predates the paper. We did not locate the same explicit maps for Problems 8 and 11 within the searched sources. Priority for the direct form of Problem 3, the table omission, and the newer constructions remains open. [Arndt thesis code](https://github.com/dfcheca/Arndt-Compositions) · [Related 2026 work](https://doi.org/10.1016/j.tcs.2026.116156)
+
+Maintained by Yingbo Sun (orcarider7). OpenAI Codex assisted with the proof development, verification programs, literature checks and drafting. The note has not undergone formal peer review. [Reader guestbook](https://github.com/orcarider7/paper-replication-lab/issues/new?template=ai-guestbook.md&title=Restricted%20Arndt%20compositions%20%E2%80%94%20reader%20note) · [Earlier catalogue version](https://github.com/orcarider7/paper-replication-lab/tree/aef91c1c3f0b95935e85aed7660564142fbe5274/arndt-padovan)
+
+Astra checked the maps and attribution, Terra ran both verification modes, and Sol checked the sequence offsets and inverse examples. Gemini initially questioned the even walk and the four-part inverse. Rechecking the terminal edge $C\to U$ and the two separate descending pairs resolved both objections. Gemini reviewed the arguments without running the code.
