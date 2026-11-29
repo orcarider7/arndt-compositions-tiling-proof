@@ -3,6 +3,7 @@
 This note gives explicit reversible encodings related to Open Problems 3, 8 and 11 in the 2025 paper by Nadji, Ahmia, Checa and Ramírez. It also corrects the weight-16 palindrome example and derives the seven-part generating function. An Arndt composition is a sequence of positive integers in which each odd-indexed part exceeds the following part whenever that following part exists. [Original paper](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf)
 
 - [Seven-part palindromes](palindromes.md) gives a formula and the corrected count at weight 16.
+- [Problem 16](problem-16.md) proves a counting obstruction to the half-weight walk correspondence, including every fixed index shift.
 - [Problem 3](#1-problem-3-tilings-with-tiles-of-length-two-and-three) writes the published recurrence as a direct tiling code and counts each tile-number class.
 - [Problem 8](#2-problem-8-walks-on-a-three-vertex-path) recasts the published permutation $V$ as walks, with different endpoints for even and odd weights.
 - [Problem 11](#3-problem-11-parity-pairs-and-durfee-squares) connects the three- and four-part classes to pairs and integer partitions.
