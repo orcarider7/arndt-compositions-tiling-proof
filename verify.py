@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from urllib.request import urlopen
 
-from verify_bijections import check_additional_bijections
+from verify_bijections import check_additional_bijections, check_palindromes
 
 
 SOURCE = "https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.tex"
@@ -135,3 +135,4 @@ if __name__ == "__main__":
         with urlopen(SOURCE, timeout=30) as response:
             check_printed_table(response.read())
     check_additional_bijections()
+    check_palindromes()

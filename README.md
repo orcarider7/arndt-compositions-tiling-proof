@@ -1,9 +1,10 @@
 # Reversible encodings for restricted Arndt compositions
 
-This note answers Open Problems 3, 8 and 11 in the 2025 paper by Nadji, Ahmia, Checa and Ramírez. In each case, the paper identifies a counting formula or a sequence. Here we match individual compositions to the objects counted by that formula or sequence and explain how to recover the original composition. An Arndt composition is a sequence of positive integers in which each odd-indexed part exceeds the following part whenever that following part exists. The three problems impose different restrictions on the same type of composition. [Original paper](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf)
+This note gives explicit reversible encodings related to Open Problems 3, 8 and 11 in the 2025 paper by Nadji, Ahmia, Checa and Ramírez. It also corrects the weight-16 palindrome example and derives the seven-part generating function. An Arndt composition is a sequence of positive integers in which each odd-indexed part exceeds the following part whenever that following part exists. [Original paper](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf)
 
-- [Problem 3](#1-problem-3-tilings-with-tiles-of-length-two-and-three) counts restricted compositions by their encoded tile number.
-- [Problem 8](#2-problem-8-walks-on-a-three-vertex-path) encodes odd parts as walks, with different endpoints for even and odd total weights.
+- [Seven-part palindromes](palindromes.md) gives a formula and the corrected count at weight 16.
+- [Problem 3](#1-problem-3-tilings-with-tiles-of-length-two-and-three) writes the published recurrence as a direct tiling code and counts each tile-number class.
+- [Problem 8](#2-problem-8-walks-on-a-three-vertex-path) recasts the published permutation $V$ as walks, with different endpoints for even and odd weights.
 - [Problem 11](#3-problem-11-parity-pairs-and-durfee-squares) connects the three- and four-part classes to pairs and integer partitions.
 - [Reproduce the checks](#4-reproduce-the-checks), including the omitted row in the original Table 1.
 
@@ -68,6 +69,10 @@ even-weight composition. For instance, $(3,1)$ gives $UCU$ and then $ECU$,
 which has two steps. At weight $2$ both sets are empty. At weight zero, the paper's generating function counts
 the empty composition, while A006053$(0)=0$. The even correspondence uses $n\ge1$.
 
+### Relation to the published permutation
+
+For the odd-part domain of Problem 8, replace each pair $(2a+1,2b+1)$ by the weakly descending pair $(a,b+1)$, and replace a terminal odd part $2c+1$ by $c$, omitting the resulting zero if $c=0$. Hopkins and Tangboonduangjit's permutation $V$ sends this pair to $a-b-1$ ones followed by the even part $2(b+1)$, and sends $c$ to $c$ ones. Read each one as a loop at $U$ and each even part $2(b+1)$ as an excursion $U\to C\to(E\to C)^b\to U$. This is the same block mapping as above. The graph description adds the walk interpretation and the positive-even endpoint conversion. [Hopkins and Tangboonduangjit, Theorem 3](https://math.colgate.edu/~integers/aa64/aa64.pdf#page=7)
+
 ## 3. Problem 11. Parity pairs and Durfee squares
 
 Here the parts may be any positive integers. The restriction is on the number of parts. [Theorem 10 and Open Problem 11](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=11)
@@ -119,7 +124,7 @@ Run the standard-library checker from the repository root.
 python verify.py
 ```
 
-The checker independently enumerates the source and target sets, checks both directions, and compares the counts. For Problem 3 it checks 3,327 compositions through weight 25, including each binomial summand and both branches of the original recurrence. For Problem 8 it checks 637 positive-even and 1,431 odd cases through half-weight 12. For Problem 11 it checks 3,417 three-part and 13,056 four-part compositions through weight 36.
+The checker independently enumerates the source and target sets, checks both directions, and compares the counts. For Problem 3 it checks 3,327 compositions through weight 25, including each binomial summand and both branches of the original recurrence. For Problem 8 it checks 637 positive-even and 1,431 odd cases through half-weight 12. For Problem 11 it checks 3,417 three-part and 13,056 four-part compositions through weight 36. It also checks the seven-part palindrome formula through weight 36 and prints the seven- and nine-part compositions of weight 16.
 
 Use a local copy of the original LaTeX file to audit the columns of Table 1, or let the checker retrieve it.
 
@@ -132,8 +137,8 @@ The optional source check verifies the file's SHA-256 digest before extracting t
 
 ## Prior work and credit
 
-Nadji et al. give the original identities, the recursive construction used in Problem 3, and the questions solved here. Hopkins and Tangboonduangjit previously used tilings for unrestricted Arndt compositions. The OEIS entries supply the path and partition interpretations used as targets. Gil and Tomasko previously connected the same Durfee class to parity-restricted Grassmannian permutations. [Original Arndt paper](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.html) · [Earlier tilings](https://www.fq.math.ca/Papers1/60-5/hopkins.pdf) · [Gil and Tomasko](https://ajc.maths.uq.edu.au/pdf/86/ajc_v86_p187.pdf)
+Nadji et al. give the original identities, the recursive construction used in Problem 3, and the questions studied here. Hopkins and Tangboonduangjit give the permutation underlying the Problem 8 code. The OEIS entries supply the path and partition interpretations used as targets. Gil and Tomasko previously connected the same Durfee class to parity-restricted Grassmannian permutations. [Original Arndt paper](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.html) · [Published permutation](https://math.colgate.edu/~integers/aa64/aa64.pdf) · [Gil and Tomasko](https://ajc.maths.uq.edu.au/pdf/86/ajc_v86_p187.pdf)
 
-The focused literature and GitHub searches checked the paper title, problem numbers, OEIS identifiers, and related descriptions of tilings, walks, parity pairs and Durfee squares. The author’s thesis repository predates the paper. We did not locate the same explicit maps for Problems 8 and 11 within the searched sources. Priority for the direct form of Problem 3, the table omission, and the newer constructions remains open. [Arndt thesis code](https://github.com/dfcheca/Arndt-Compositions) · [Related 2026 work](https://doi.org/10.1016/j.tcs.2026.116156)
+The focused literature and GitHub searches checked the paper title, problem numbers, OEIS identifiers, and related descriptions of tilings, walks, parity pairs and Durfee squares. The thesis repository predates the paper. Priority for the Problem 11 maps and the seven-part formula remains open. [Arndt thesis code](https://github.com/dfcheca/Arndt-Compositions) · [Related 2026 work](https://doi.org/10.1016/j.tcs.2026.116156)
 
 Yingbo Sun (orcarider7) maintains this research. OpenAI Codex assisted with proof development, verification code, literature checks and drafting. [Review record](REVIEW.md) · [Reader guestbook](https://github.com/orcarider7/paper-replication-lab/issues/new?template=ai-guestbook.md&title=Restricted%20Arndt%20compositions%20%E2%80%94%20reader%20note) · [Earlier catalogue version](https://github.com/orcarider7/paper-replication-lab/tree/aef91c1c3f0b95935e85aed7660564142fbe5274/arndt-padovan)

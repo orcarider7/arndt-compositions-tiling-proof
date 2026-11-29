@@ -180,5 +180,41 @@ def check_additional_bijections():
     check_walks()
 
 
+def palindromic_arndt(weight, length):
+    half = length // 2
+    for half_weight in range(half, (weight - 1) // 2 + 1):
+        center = weight - 2 * half_weight
+        for cuts in combinations(range(1, half_weight), half - 1):
+            breaks = (0, *cuts, half_weight)
+            left = tuple(right - start for start, right in zip(breaks, breaks[1:]))
+            parts = left + (center,) + left[::-1]
+            if all(a > b for a, b in zip(parts[::2], parts[1::2])):
+                yield parts
+
+
+def check_palindromes():
+    coefficients = [0] * 37
+    for weight in (11, 14, 17):
+        coefficients[weight] = 1
+    for degree in (2, 2, 6, 7):
+        for weight in range(degree, len(coefficients)):
+            coefficients[weight] += coefficients[weight - degree]
+    for weight, coefficient in enumerate(coefficients):
+        assert len(list(palindromic_arndt(weight, 7))) == coefficient, weight
+
+    seven = sorted(palindromic_arndt(16, 7))
+    nine = sorted(palindromic_arndt(16, 9))
+    assert seven == [(2, 1, 4, 2, 4, 1, 2), (3, 1, 3, 2, 3, 1, 3)]
+    assert nine == [
+        (2, 1, 2, 1, 4, 1, 2, 1, 2),
+        (2, 1, 3, 1, 2, 1, 3, 1, 2),
+        (3, 1, 2, 1, 2, 1, 2, 1, 3),
+    ]
+    print("Seven-part palindromes: generating function verified through weight 36.")
+    print(f"Weight 16, seven parts: {seven}")
+    print(f"Weight 16, nine parts: {nine}")
+
+
 if __name__ == "__main__":
     check_additional_bijections()
+    check_palindromes()
