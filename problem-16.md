@@ -2,6 +2,18 @@
 
 Open Problem 16 in Nadji, Ahmia, Checa and Ramírez asks for bijections between palindromic Arndt compositions and the objects counted by A006053 and A028495. The discussion preceding Open Problem 8 compares the numbers of odd-part Arndt compositions of weights $2n$ and $2n+1$ with the two sequences at index $n$. Since Problem 16 leaves its grading unspecified, we test that convention for palindromes. An exact count comparison establishes when this grade-preserving interpretation is impossible. A growth comparison also tests whether a fixed index shift could recover that interpretation. [Open Problem 8](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=9) · [Open Problem 16](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=15)
 
+## Two nearby partition identities
+
+The sentence immediately before Problem 16 identifies the counts for lengths three and five with **A103221 and A000115**, up to shifts. Problem 16 itself names **A006053 and A028495**. We give explicit bijections for the preceding sentence and treat the printed question separately. The text alone does not tell us whether the authors intended the two pairs of sequences to coincide. [Original paper, p. 15](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=15)
+
+For a three-part palindrome $(a,b,a)$ the only restriction beyond positivity is $a>b$. Put $B=b-1$ and $A=a-b-1$. The weight is $N=5+2A+3B$. Send the palindrome to the partition of $N-5$ with $A$ twos and $B$ threes. Conversely, the multiplicities give $b=B+1$ and $a=b+1+A$. This proves $a_P(N,3)=$ [A103221](https://oeis.org/A103221)$(N-5)$ for $N\ge5$.
+
+For a five-part palindrome $(a,b,c,b,a)$ we also require $c>b$. Keep $A,B$ as above and put $C=c-b-1$. Now $N=8+C+2A+5B$. The corresponding partition of $N-8$ has $C$ ones, $A$ twos and $B$ fives. In reverse, recover $a,b$ as before and set $c=b+1+C$. Thus $a_P(N,5)=$ [A000115](https://oeis.org/A000115)$(N-8)$ for $N\ge8$.
+
+In each map the multiplicities are arbitrary nonnegative integers. The empty partition gives the minimum-weight palindrome, respectively $(2,1,2)$ and $(2,1,2,1,2)$. For instance, $(4,2,4,2,4)$ maps to $(5,2,1)$, a partition of $16-8=8$.
+
+## The obstruction for the printed sequences
+
 Write $P(N)$ for the number of palindromic Arndt compositions of positive weight $N$. Let $A_m$ be A006053$(m)$ and $B_m$ be A028495$(m)$. Then
 
 $$
@@ -56,7 +68,7 @@ The graph is connected and the loop makes its adjacency matrix primitive. Hence 
 
 ## Verification and scope
 
-Run <code>python -B check_problem16.py</code> to enumerate palindromes by reflecting every possible prefix, check the injection, and reconstruct both walk sequences from the graph. The script verifies the boundary counts and the finite comparisons through weight 28. The inequalities for larger weights and the statement for every fixed shift follow from the proof.
+Run <code>python -B check_problem16.py</code> to enumerate palindromes by reflecting every possible prefix, check the injection, and reconstruct both walk sequences from the graph. The script also generates the restricted partitions independently in decreasing order, compares the full sets and checks both inverse maps. These checks cover positive weights through 28. The inequalities for larger weights and the statement for every fixed shift follow from the proof.
 
 Corollary 15 of the original paper already reports asymptotics for $P(N)$, with a numerical growth base of about $1.253647$ per unit of weight. Comparing its square with the walk growth base already suggests the growth obstruction. The Fibonacci injection gives an exact upper bound without estimating the zeros in that corollary. The finite comparisons above identify precisely where the two counts differ under this grading. [Original paper, Corollary 15](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=15)
 

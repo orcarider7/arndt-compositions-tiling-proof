@@ -3,7 +3,7 @@
 An Arndt composition is a sequence of positive integers in which each odd-indexed part exceeds its successor whenever that successor exists. Nadji, Ahmia, Checa and Ramírez relate three restrictions of this class to known counting sequences and ask for explicit bijections. An inverse pinpoints which composition gives each target object, including the weight offsets and endpoint conventions that an equality of counts leaves implicit. Their palindrome problems give a complementary test of the same idea. A proposed correspondence requires the two classes to have equal counts in every grade. [Original paper, Problems 3, 8, 11 and 16](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf)
 
 - [Seven-part palindromes](palindromes.md) gives a formula and the corrected count at weight 16.
-- [Problem 16](problem-16.md) proves a counting obstruction to the half-weight walk correspondence, including every fixed index shift.
+- [Problem 16](problem-16.md) gives partition bijections for the lengths three and five mentioned immediately before the problem. For the two walk sequences named in the question, it proves a counting obstruction under half-weight indexing and every fixed shift.
 - [Problem 3](#1-problem-3-tilings-with-tiles-of-length-two-and-three) writes the paper's own recursive map directly in tiles of lengths two and three, and proves the requested binomial count by separating target tilings according to their number of tiles.
 - [Problem 8](#2-problem-8-walks-on-a-three-vertex-path) translates the published permutation $V$ into a path-walk encoding for odd-part compositions, with an explicit endpoint conversion for positive even weights.
 - [Problem 11](#3-problem-11-parity-pairs-and-durfee-squares) gives inverse maps for three-part compositions to opposite-parity pairs and four-part compositions to partitions with a Durfee square of side two.
@@ -119,10 +119,11 @@ Equivalently, the two descending pairs become the two weak partitions $(a-2,b-1)
 
 ## 4. Reproduce the checks
 
-Run the standard-library checker from the repository root.
+Run the standard-library checkers from the repository root. The second command checks the two short-palindrome bijections and the Problem 16 comparisons through weight 28.
 
 ```sh
 python verify.py
+python check_problem16.py
 ```
 
 The checker independently enumerates the source and target sets, checks both directions, and compares the counts. For Problem 3 it checks 3,327 compositions through weight 25, including each binomial summand and both branches of the original recurrence. For Problem 8 it checks 637 positive-even and 1,431 odd cases through half-weight 12. For Problem 11 it checks 3,417 three-part and 13,056 four-part compositions through weight 36. It also checks the seven-part palindrome formula through weight 36 and prints the seven- and nine-part compositions of weight 16.
