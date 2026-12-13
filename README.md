@@ -1,12 +1,12 @@
 # Reversible encodings for restricted Arndt compositions
 
-This note gives explicit reversible encodings related to Open Problems 3, 8 and 11 in the 2025 paper by Nadji, Ahmia, Checa and Ramírez. It also corrects the weight-16 palindrome example and derives the seven-part generating function. An Arndt composition is a sequence of positive integers in which each odd-indexed part exceeds the following part whenever that following part exists. [Original paper](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf)
+An Arndt composition is a sequence of positive integers in which each odd-indexed part exceeds its successor whenever that successor exists. Nadji, Ahmia, Checa and Ramírez relate three restrictions of this class to known counting sequences and ask for explicit bijections. An inverse pinpoints which composition gives each target object, including the weight offsets and endpoint conventions that an equality of counts leaves implicit. Their palindrome problems give a complementary test of the same idea. A proposed correspondence requires the two classes to have equal counts in every grade. [Original paper, Problems 3, 8, 11 and 16](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf)
 
 - [Seven-part palindromes](palindromes.md) gives a formula and the corrected count at weight 16.
 - [Problem 16](problem-16.md) proves a counting obstruction to the half-weight walk correspondence, including every fixed index shift.
-- [Problem 3](#1-problem-3-tilings-with-tiles-of-length-two-and-three) writes the published recurrence as a direct tiling code and counts each tile-number class.
-- [Problem 8](#2-problem-8-walks-on-a-three-vertex-path) recasts the published permutation $V$ as walks, with different endpoints for even and odd weights.
-- [Problem 11](#3-problem-11-parity-pairs-and-durfee-squares) connects the three- and four-part classes to pairs and integer partitions.
+- [Problem 3](#1-problem-3-tilings-with-tiles-of-length-two-and-three) writes the paper's own recursive map directly in tiles of lengths two and three, and proves the requested binomial count by separating target tilings according to their number of tiles.
+- [Problem 8](#2-problem-8-walks-on-a-three-vertex-path) translates the published permutation $V$ into a path-walk encoding for odd-part compositions, with an explicit endpoint conversion for positive even weights.
+- [Problem 11](#3-problem-11-parity-pairs-and-durfee-squares) gives inverse maps for three-part compositions to opposite-parity pairs and four-part compositions to partitions with a Durfee square of side two.
 - [Reproduce the checks](#4-reproduce-the-checks), including the omitted row in the original Table 1.
 
 ## 1. Problem 3. Tilings with tiles of length two and three
@@ -138,7 +138,7 @@ The optional source check verifies the file's SHA-256 digest before extracting t
 
 ## Prior work and credit
 
-Nadji et al. give the original identities, the recursive construction used in Problem 3, and the questions studied here. Hopkins and Tangboonduangjit give the permutation underlying the Problem 8 code. The OEIS entries supply the path and partition interpretations used as targets. Gil and Tomasko previously connected the same Durfee class to parity-restricted Grassmannian permutations. [Original Arndt paper](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.html) · [Published permutation](https://math.colgate.edu/~integers/aa64/aa64.pdf) · [Gil and Tomasko](https://ajc.maths.uq.edu.au/pdf/86/ajc_v86_p187.pdf)
+The source paper supplies the identities, the recursive construction for Problem 3 and the generating function for palindromes graded by weight, length and center. Hopkins and Tangboonduangjit supply the permutation underlying the Problem 8 blocks. The OEIS entries already document the walk and partition interpretations used as targets. Gil and Tomasko connect the Durfee class in Problem 11 to parity-restricted Grassmannian permutations. The maps above connect these targets directly to the specified Arndt classes. The palindrome notes identify an indexing example that needs correction and give a counting obstruction under the half-weight grading used elsewhere in the paper. [Original Arndt paper](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.html) · [Published permutation](https://math.colgate.edu/~integers/aa64/aa64.pdf#page=7) · [Gil and Tomasko](https://ajc.maths.uq.edu.au/pdf/86/ajc_v86_p187.pdf)
 
 The focused literature and GitHub searches checked the paper title, problem numbers, OEIS identifiers, and related descriptions of tilings, walks, parity pairs and Durfee squares. The thesis repository predates the paper. Priority for the Problem 11 maps and the seven-part formula remains open. [Arndt thesis code](https://github.com/dfcheca/Arndt-Compositions) · [Related 2026 work](https://doi.org/10.1016/j.tcs.2026.116156)
 

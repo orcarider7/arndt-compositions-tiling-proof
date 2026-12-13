@@ -1,5 +1,7 @@
 # Seven-part palindromic Arndt compositions
 
+Theorem 14 of Nadji, Ahmia, Checa and Ramírez counts palindromes by weight, length and center in one generating function. Section 3.3 specializes it to several short lengths. A direct seven-part calculation makes the coefficient at weight 16 independently checkable, and exposes an indexing discrepancy in the worked example. [Original paper, Theorem 14 and Section 3.3](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=13)
+
 Section 3.3 of Nadji, Ahmia, Checa and Ramírez writes $a_P(16,7)=3$. The three compositions it lists there each have nine parts and are all valid. The seven-part count is two, with exactly the following compositions:
 
 $$
@@ -32,6 +34,6 @@ $$
 =\frac{x^{11}(1+x^3+x^6)}{(1-x^2)^2(1-x^6)(1-x^7)}.
 $$
 
-This yields coefficient two at $x^{16}$. Section 3.3 of the published paper displays generating functions for three, five and nine parts. The formula here fills in the seven-part case. A targeted search found no published correction to the weight-16 example or a matching displayed seven-part formula. We also checked the available preprint of the related work on Arndt and Carlitz compositions, which studies adjacent inequalities and other restrictions. Priority for this specific formula remains open. [Hopkins and Tangboonduangjit (2026), author preprint](https://arxiv.org/html/2512.12354v1)
+This yields coefficient two at $x^{16}$. Theorem 14 already determines those coefficients by extracting the seven-part term. The case split above gives an explicit rational expression and a direct derivation for the length that Section 3.3 skips between five and nine. A targeted search found no published correction to the weight-16 example or matching displayed seven-part formula. Related work by Hopkins and Tangboonduangjit studies adjacent inequalities and other restrictions. Priority for this specific expression remains open. [Nadji et al., Section 3.3](https://cs.uwaterloo.ca/journals/JIS/VOL28/Ramirez/ramirez19.pdf#page=15) · [Hopkins and Tangboonduangjit (2026), author preprint](https://arxiv.org/html/2512.12354v1)
 
 Run <code>python verify.py</code> to enumerate the two weight-16 cases and compare the first 37 coefficients with direct enumeration. The verifier uses positive half-words and tests the mirrored composition's descents directly.
